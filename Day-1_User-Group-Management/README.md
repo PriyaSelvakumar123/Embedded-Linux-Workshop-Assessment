@@ -2,133 +2,200 @@
 
 ## 1. Objective
 
-To automate Linux user and group administration using Bash shell scripts. This practical covers group creation, user account creation, password management, password ageing and account verification.
+To perform and automate Linux user and group administration using Bash shell scripting. This practical demonstrates department group creation, bulk user account creation, password configuration, password ageing policies, and account verification.
 
-## 2. Environment
+## 2. Environment and Tools
 
-- Operating System: Ubuntu Linux
-- Shell: Bash
-- Password Generation: OpenSSL
-- User Management Utilities: useradd, groupadd, id
-- Password Management Utilities: passwd, chpasswd, chage
+| Component | Details |
+|---|---|
+| Operating System | Ubuntu Linux |
+| Shell | Bash |
+| Scripting Language | Bash Shell Scripting |
+| Password Generation | OpenSSL |
+| User Management | `useradd`, `usermod`, `userdel` |
+| Group Management | `groupadd`, `groupdel` |
+| Password Management | `passwd`, `chpasswd` |
+| Password Ageing | `chage` |
+| Account Verification | `id`, `getent` |
 
-## 3. Tasks Performed
+## 3. Practical Implementation
 
 ### Task 1: Environment Verification
-Verified the Linux environment and availability of required commands.
+
+Verified the Ubuntu Linux environment and checked the availability of the required user and group management commands.
 
 ### Task 2: Account File Backup
-Created a protected backup directory and backed up:
-- /etc/passwd
-- /etc/group
-- /etc/shadow
-- /etc/gshadow
+
+Created a protected backup directory and backed up the following Linux account configuration files:
+
+- `/etc/passwd` – Stores user account information.
+- `/etc/group` – Stores group information.
+- `/etc/shadow` – Stores encrypted password information and password ageing details.
+- `/etc/gshadow` – Stores secure group information.
 
 ### Task 3: Department Group Creation
-Created 10 department groups:
 
-1. developers
-2. testers
-3. devops
-4. support
-5. hr
-6. finance
-7. sales
-8. marketing
-9. designers
-10. analysts
+Created 10 department groups to organize users based on their departments.
 
-### Task 4: User Account Creation
-Created 10 users for each department, resulting in 100 user accounts.
+| S.No. | Department Group |
+|---|---|
+| 1 | developers |
+| 2 | testers |
+| 3 | devops |
+| 4 | support |
+| 5 | hr |
+| 6 | finance |
+| 7 | sales |
+| 8 | marketing |
+| 9 | designers |
+| 10 | analysts |
+
+### Task 4: Bulk User Account Creation
+
+Created 10 user accounts for each department, resulting in 100 user accounts.
 
 Each account was configured with:
-- Unique UID
-- Correct primary group
-- Dedicated home directory
-- Bash login shell
 
-### Task 5: Automation Using Bash
+- Unique User ID (UID).
+- Appropriate primary group.
+- Dedicated home directory.
+- Bash login shell.
 
-Created `user_management.sh` to automate user account creation.
+### Task 5: User Management Automation
 
-The script checks whether users and groups already exist, validates existing account configurations, and reports creation failures.
+Developed `user_management.sh` to automate user and group administration.
+
+The script performs the following operations:
+
+- Checks whether department groups already exist.
+- Creates missing groups.
+- Checks whether user accounts already exist.
+- Validates existing account configurations.
+- Creates missing user accounts.
+- Reports successful operations and failures.
 
 ### Task 6: Password Management
 
-Created `password_management.sh` to:
-- Generate random passwords using OpenSSL.
-- Assign passwords using chpasswd.
-- Force password changes at first login.
-- Store initial credentials in a protected root-only file.
-- Avoid resetting existing passwords during repeated execution.
+Developed `password_management.sh` to automate initial password configuration.
 
-### Task 7: Password Ageing
+The script performs:
 
-Configured password policies using `chage`:
+- Random password generation using OpenSSL.
+- Password assignment using `chpasswd`.
+- Configuration of mandatory password changes at first login.
+- Secure storage of initial credentials in a root-only file.
+- Prevention of unnecessary password resets during repeated execution.
 
-| Policy | Configuration |
+### Task 7: Password Ageing Configuration
+
+Configured password ageing policies using the `chage` command.
+
+| Password Policy | Configuration |
 |---|---|
 | Minimum password age | 1 day |
 | Maximum password age | 90 days |
-| Warning period | 7 days |
+| Password expiry warning | 7 days |
 | First-login password change | Enabled |
 
 ### Task 8: Account Verification
 
-Verified all 100 user accounts for:
-- Account existence
-- Unique UIDs
-- Correct primary groups
-- Home directory availability
-- Bash shell configuration
-- Password ageing
+Verified all 100 user accounts using Linux account management utilities.
+
+The following parameters were checked:
+
+- User account existence.
+- UID uniqueness.
+- Correct primary group assignment.
+- Home directory availability.
+- Bash login shell configuration.
+- Password configuration.
+- Password ageing policies.
 
 ### Task 9: Idempotency Testing
 
-Executed the user management script again.
+Executed the user management script again to test its idempotency.
 
-The script correctly identified and skipped all 100 existing accounts without creating duplicates.
+The script correctly identified all 100 existing accounts and skipped duplicate creation.
+
+This confirmed that repeated execution does not create duplicate user accounts.
 
 ## 4. Final Verification Results
 
-| Verification | Result |
-|---|---:|
-| Department groups | 10/10 |
-| User accounts | 100/100 |
-| Unique UIDs | 100/100 |
-| Correct primary groups | 100/100 |
-| Valid home directories | 100/100 |
-| Bash shells | 100/100 |
-| Passwords configured | 100/100 |
-| Password ageing | 100/100 |
-| Idempotency test | PASS |
+The following table summarizes the practical verification results.
 
-## 5. Files in This Directory
+| Verification Parameter | Expected | Verified |
+|---|---:|---:|
+| Department Groups | 10 | 10 |
+| User Accounts | 100 | 100 |
+| Unique UIDs | 100 | 100 |
+| Correct Primary Groups | 100 | 100 |
+| Valid Home Directories | 100 | 100 |
+| Bash Login Shells | 100 | 100 |
+| Passwords Configured | 100 | 100 |
+| Password Ageing | 100 | 100 |
+| Idempotency Test | PASS | PASS |
 
-| File | Description |
+**Overall Result: Successfully Completed**
+
+## 5. Project Directory Structure
+
+The Day 1 practical files are organized as follows:
+
+```text
+Day-1_User-Group-Management/
+│
+├── README.md
+├── commands.txt
+├── user_management.sh
+├── password_management.sh
+│
+└── output/
+    └── screenshots/
+        ├── 01_environment.png
+        ├── 02_groups.png
+        ├── 03_users.png
+        └── ...
+```
+
+### File Descriptions
+
+| File / Directory | Description |
 |---|---|
-| `user_management.sh` | Automates user and group validation and account creation |
-| `password_management.sh` | Generates and configures initial passwords |
-| `commands.txt` | Records Linux commands used during the practical |
-| `output/` | Directory for practical execution outputs |
+| `README.md` | Documentation of the practical implementation |
+| `commands.txt` | Linux commands executed during the practical |
+| `user_management.sh` | Automates department group and user account creation |
+| `password_management.sh` | Automates password generation and configuration |
+| `output/` | Stores practical execution outputs |
+| `screenshots/` | Stores screenshots as evidence of practical execution |
 
 ## 6. Security Considerations
 
-- Account configuration files were backed up in a root-protected directory.
-- Initial credentials were stored outside the GitHub repository.
-- Credential storage permissions were restricted to root (600).
-- The credential directory was restricted to root (700).
-- Passwords were not printed during script execution.
+The following security practices were implemented:
+
+- Created protected backups of Linux account configuration files.
+- Stored initial credentials outside the GitHub repository.
+- Restricted credential file permissions to `600` (root access only).
+- Restricted the credential directory permissions to `700`.
+- Avoided displaying passwords during script execution.
+- Kept sensitive credential information out of the public repository.
 
 ## 7. Learning Outcomes
 
-- Learned Linux user and group administration.
-- Practised Bash scripting and automation.
-- Understood password generation and account ageing.
-- Applied Linux file permissions for credential protection.
-- Learned idempotent script design.
-- Verified Linux account configurations using system utilities.
+Through this practical, I gained experience in:
+
+1. Linux user and group administration.
+2. Creating and managing multiple user accounts.
+3. Bash scripting and administrative automation.
+4. Password generation and configuration.
+5. Password ageing and account security policies.
+6. Linux file permissions and credential protection.
+7. Account verification using Linux system utilities.
+8. Idempotent scripting for reliable automation.
 
 ## 8. Conclusion
 
-Successfully completed the Linux User and Group Management practical by creating and validating 10 department groups and 100 user accounts. Automated account and password management using Bash scripts and verified password ageing and idempotent execution.
+Successfully completed the Linux User and Group Management practical by creating 10 department groups and 100 user accounts using Bash automation.
+
+Implemented password management, password ageing policies, account verification, and idempotency testing.
+
+This practical provided hands-on experience in Linux system administration, shell scripting, user account management, and basic security practices.
