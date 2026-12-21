@@ -1,0 +1,76 @@
+# DAY 4 – LINUX PROCESS MANAGEMENT
+
+## TASK 1 – USER PROCESS IDENTIFICATION
+
+# Display all processes
+ps aux
+
+# Display processes owned by normal users (UID >= 1000)
+ps -eo user,pid,pcpu,pmem,comm --sort=-pcpu | head -15
+
+# Highest CPU-consuming processes
+ps aux --sort=-%cpu | head -10
+
+# Highest memory-consuming processes
+ps aux --sort=-%mem | head -10
+
+# Monitor processes interactively
+top
+
+## TASK 2 – KERNEL PROCESS IDENTIFICATION
+
+# Display all processes and threads
+ps -eLf
+
+# Display kernel threads
+ps -e | grep '\['
+
+# Display processes sorted by CPU usage
+ps -eLo pid,comm,%cpu,%mem --sort=-%cpu | head -15
+
+# Check memory information
+free -h
+
+# Check kernel memory information
+cat /proc/meminfo
+
+## TASK 3 – PROCESS OPTIMIZATION
+
+# Search for a process
+pgrep -a firefox
+
+# Display process details
+ps -p <PID> -o pid,ppid,user,%cpu,%mem,ni,cmd
+
+# Start a harmless test process with lower priority
+nice -n 10 sleep 300 &
+
+# Check its PID and priority
+pgrep -a sleep
+ps -C sleep -o pid,ni,cmd
+
+# Change the priority of the test process
+renice 10 -p <PID>
+
+# Verify priority
+ps -p <PID> -o pid,ni,cmd
+
+# Stop the test process gracefully
+kill <PID>
+
+## TASK 4 – FINAL VERIFICATION
+
+# Highest CPU-consuming processes
+ps aux --sort=-%cpu | head -10
+
+# Highest memory-consuming processes
+ps aux --sort=-%mem | head -10
+
+# Memory utilization
+free -h
+
+# System load
+uptime
+
+# Total process count
+ps -e --no-headers | wc -l

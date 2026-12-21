@@ -1,0 +1,114 @@
+# DAY 5 – FILE PERMISSIONS AND SECURITY AUDITING
+
+## TASK 1 – FIND INSECURE FILES
+
+# Find files writable by everyone
+find /home -type f -perm -0002 -ls
+
+# Find files with permission 777
+find /home -perm 0777 -ls
+
+# Find files and directories writable by group
+find /home -perm -0020 -ls
+
+# Find files readable by everyone
+find /home -type f -perm -0004 -ls
+
+# Check home directory permissions
+ls -ld /home/*
+
+# Display permissions and ownership
+ls -lR /home
+
+## TASK 2 – CORRECT FILE PERMISSIONS
+
+# Display file permissions
+ls -l filename
+
+# Confidential file: owner read/write only
+chmod 600 filename
+
+# Normal text file: owner read/write, others read
+chmod 644 filename
+
+# Private directory: owner access only
+chmod 700 directory_name
+
+# Verify permissions
+stat filename
+
+## TASK 3 – OWNERSHIP AND GROUP OWNERSHIP
+
+# Display owner and group
+ls -l filename
+
+# Display detailed ownership
+stat filename
+
+# Change file owner
+sudo chown username filename
+
+# Change group ownership
+sudo chgrp groupname filename
+
+# Change owner and group together
+sudo chown username:groupname filename
+
+# Verify ownership
+ls -l filename
+
+## TASK 4 – ACL PERMISSIONS
+
+# Display ACL entries
+getfacl filename
+
+# Add user ACL permission
+setfacl -m u:username:r-- filename
+
+# Remove a specific user ACL
+setfacl -x u:username filename
+
+# Verify ACL
+getfacl filename
+
+## TASK 5 – DEFAULT UMASK
+
+# Display current umask
+umask
+
+# Display umask in symbolic form
+umask -S
+
+# Temporarily set umask
+umask 077
+
+# Create test file and directory
+touch testfile
+mkdir testdir
+
+# Verify permissions
+ls -l testfile
+ls -ld testdir
+
+# Inspect system-wide profile configuration
+grep -n 'umask' /etc/profile
+
+# Back up profile before editing, if required
+sudo cp -a /etc/profile /etc/profile.backup
+
+## TASK 6 – FINAL SECURITY AUDIT
+
+# Check insecure files
+find /home -perm -0002 -ls
+
+# Check permission 777
+find /home -perm 0777 -ls
+
+# Check ownership
+ls -lR /home
+
+# Check ACL
+getfacl filename
+
+# Check final umask
+umask
